@@ -33,6 +33,16 @@ export function eventoJaPassou(data) {
   return new Date(data).getTime() < Date.now()
 }
 
+// Quantos dias de calendário (horário de Brasília) faltam para o evento:
+// 0 = hoje, 1 = amanhã... Vira à meia-noite de Brasília, não 24 h antes do horário.
+export function diasAteEvento(data, agora = new Date()) {
+  const diaUTC = (d) => {
+    const [a, m, dia] = d.toLocaleDateString('en-CA', { timeZone: fuso }).split('-').map(Number)
+    return Date.UTC(a, m - 1, dia)
+  }
+  return Math.round((diaUTC(new Date(data)) - diaUTC(agora)) / 86400000)
+}
+
 export function linkInstagram() {
   return `https://instagram.com/${conteudo.instagram}`
 }

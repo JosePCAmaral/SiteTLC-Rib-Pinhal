@@ -51,4 +51,5 @@ enabled = true
 # Segredos (NÃO ficam neste arquivo) — veja .env.example:
 #   RESEND_API_KEY  -> chave da API do Resend
 #   HASH_SALT       -> texto aleatório para embaralhar IPs no controle de envios
+#   INSCRITOS_URL   -> URL do contador de inscritos (Apps Script), com a chave
 # Local: arquivo .env  |  Produção: Worker > Settings > Variables and Secrets (tipo Secret)

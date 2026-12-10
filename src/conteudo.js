@@ -45,6 +45,9 @@ const conteudo = {
     cidade: "Ribeirão do Pinhal – PR",
     publico: "Aberto a toda a comunidade",
     linkInscricao: "", // vazio = usa o link de inscrição geral acima
+    // Contador de inscritos na página do evento (vem da planilha, veja ferramentas/contador-inscritos.gs).
+    // Só aparece a partir deste número, para não mostrar "2 pessoas" no começo. 0 = sempre.
+    mostrarInscritosAPartirDe: 10,
     // Página própria do evento no site. Os botões "Quero participar" levam para cá.
     // Vazio = os botões vão direto para o formulário de inscrição.
     pagina: "/noite-mariana",

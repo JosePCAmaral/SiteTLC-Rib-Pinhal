@@ -18,6 +18,7 @@ e o que a equipe precisa manter.
 | Textos dos usuários escapados nos e-mails (sem HTML malicioso) | `worker/doacao.js` |
 | Não coletamos CPF nem dados bancários; Pix com chave aleatória | `src/conteudo.js` |
 | Consentimento obrigatório + Política de Privacidade (LGPD) | `/privacidade` |
+| Contador de inscritos: o Apps Script devolve **só o total**; a planilha nunca é pública nem chega ao site | `ferramentas/contador-inscritos.gs`, `worker/inscritos.js` |
 | Estatísticas de visitas anônimas, sem cookies (Cloudflare Web Analytics), só no domínio oficial | `src/estatisticas.js` |
 
 ## Segredos
@@ -26,6 +27,7 @@ e o que a equipe precisa manter.
 |---|---|---|
 | `RESEND_API_KEY` | Enviar os e-mails | `.env` (local) e Cloudflare → Worker → Settings → Variables and Secrets (**Secret**) |
 | `HASH_SALT` | Embaralhar IPs no limite de envios | idem. Gere com `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
+| `INSCRITOS_URL` | Contador de inscritos (URL do Apps Script com a chave) | idem. Veja `ferramentas/contador-inscritos.gs` |
 
 Regras:
 - **Nunca** coloque segredos no código, no `wrangler.toml`, em print ou no WhatsApp.
@@ -44,6 +46,7 @@ Quase todo ataque a sites pequenos acontece por **senha roubada**, não por falh
 ## Cuidados no dia a dia
 
 - **Fotos:** só publique fotos de menores com autorização dos responsáveis.
+- **Planilha de inscrições:** nunca use "Publicar na Web" nem "Qualquer pessoa com o link". O contador não precisa disso.
 - **Dados das doações:** não repasse prints da tabela ou dos e-mails em grupos. Compartilhe só totais.
 - **Retenção:** definam por quanto tempo guardar os registros (sugestão: 5 anos, para prestação de contas) e apaguem os mais antigos.
 - **Pedido de exclusão (LGPD):** se alguém pedir para apagar os dados, no D1 Console:
