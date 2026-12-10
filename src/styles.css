@@ -169,6 +169,39 @@ svg { flex-shrink: 0; }
 .destaque-info a { color: inherit; text-underline-offset: 3px; }
 .destaque .sobretitulo { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(255 255 255 / 0.85); }
 
+/* Faixa "É amanhã!" / "É hoje!" no topo da página inicial (troca à meia-noite de Brasília) */
+.selo-grande {
+  display: block; width: fit-content; max-width: 100%; position: relative; overflow: hidden;
+  margin: 0 auto clamp(24px, 4vw, 36px); padding: clamp(14px, 2.5vw, 20px) clamp(28px, 5vw, 48px);
+  background: var(--branco); color: var(--cobalto);
+  border-radius: 4px; transform: rotate(-2deg);
+  box-shadow: 0 0 0 4px var(--cobalto), 0 0 0 7px var(--branco), 0 18px 40px rgb(0 0 0 / 0.28);
+  animation: selo-carimbar 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.selo-grande-titulo {
+  margin: 0; font-family: var(--fonte-titulo); font-stretch: 66%; font-weight: 900;
+  font-size: clamp(2.75rem, 10vw, 5.5rem); line-height: 0.9; text-transform: uppercase; letter-spacing: 0.01em;
+}
+.selo-grande-sub {
+  margin: 8px 0 0; font-weight: 700; font-size: clamp(0.9375rem, 2.2vw, 1.125rem); color: var(--cobalto-profundo);
+}
+/* "É hoje!": brilho que atravessa a faixa e halo pulsando */
+.selo-grande-hoje {
+  animation: selo-carimbar 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both, selo-halo 2s ease-in-out 0.6s infinite;
+}
+.selo-grande-hoje::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgb(0 71 171 / 0.14) 50%, transparent 65%);
+  transform: translateX(-100%); animation: selo-brilho 3s ease-in-out 1s infinite;
+}
+@keyframes selo-carimbar { from { opacity: 0; transform: rotate(-2deg) scale(1.5); } to { opacity: 1; transform: rotate(-2deg) scale(1); } }
+@keyframes selo-halo {
+  0%, 100% { box-shadow: 0 0 0 4px var(--cobalto), 0 0 0 7px var(--branco), 0 0 0 7px rgb(255 255 255 / 0.5), 0 18px 40px rgb(0 0 0 / 0.28); }
+  50% { box-shadow: 0 0 0 4px var(--cobalto), 0 0 0 7px var(--branco), 0 0 0 22px rgb(255 255 255 / 0), 0 18px 40px rgb(0 0 0 / 0.28); }
+}
+@keyframes selo-brilho { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .selo-grande { opacity: 1; transform: rotate(-2deg); } }
+
 /* Contagem em caixinhas */
 .contagem { display: flex; justify-content: center; gap: clamp(8px, 2.5vw, 16px); }
 .contagem-bloco {
@@ -203,6 +236,32 @@ svg { flex-shrink: 0; }
 /* Contagem regressiva escrita como frase */
 .contagem-frase { margin: 22px 0 0; font-size: 1.0625rem; color: var(--tinta); font-variant-numeric: tabular-nums; }
 .contagem-frase strong { color: var(--cobalto); font-weight: 800; }
+
+/* Contador de inscritos: número grande + frase */
+.nm-inscritos {
+  display: flex; align-items: center; gap: 14px;
+  margin: 24px 0 0; padding: 12px 18px 12px 14px; width: fit-content; max-width: 100%;
+  border-left: 4px solid var(--cobalto); background: var(--cobalto-suave); border-radius: 0 var(--raio) var(--raio) 0;
+  animation: nm-surgir 0.5s ease-out both;
+}
+.nm-inscritos-numero {
+  font-family: var(--fonte-titulo); font-stretch: 70%; font-weight: 900;
+  font-size: clamp(2.5rem, 6vw, 3.25rem); line-height: 1; color: var(--cobalto);
+  font-variant-numeric: tabular-nums; min-width: 2ch;
+}
+.nm-inscritos-texto { font-size: 1rem; line-height: 1.35; color: var(--tinta); }
+.nm-inscritos-texto strong { color: var(--cobalto); font-weight: 800; }
+@keyframes nm-surgir { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Selos "É amanhã!" e "É hoje!" acima do título (trocam à meia-noite de Brasília) */
+.nm-selo { display: inline-block; margin: 0 0 14px; border-radius: 999px; }
+.nm-selo-titulo {
+  margin: 0; padding: 6px 14px;
+  font-weight: 800; font-size: 0.9375rem; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.nm-selo-amanha { border: 2px solid var(--cobalto); background: var(--cobalto-suave); color: var(--cobalto); }
+.nm-selo-hoje { background: var(--cobalto); color: var(--branco); animation: nm-pulsar 2.4s ease-in-out infinite; }
+@keyframes nm-pulsar { 0%, 100% { box-shadow: 0 0 0 0 rgb(0 71 171 / 0.35); } 50% { box-shadow: 0 0 0 8px rgb(0 71 171 / 0); } }
 
 /* Foto emoldurada por azulejos */
 .nm-moldura {

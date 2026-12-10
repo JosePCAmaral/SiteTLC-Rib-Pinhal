@@ -4,6 +4,10 @@ import Azulejo, { BarraAzulejo } from '../components/Azulejo.jsx'
 import { Titulo } from '../components/Blocos.jsx'
 import { ContagemFrase } from '../components/Contagem.jsx'
 import AdicionarAgenda from '../components/AdicionarAgenda.jsx'
+import Inscritos from '../components/Inscritos.jsx'
+import SelosDoDia from '../components/SelosDoDia.jsx'
+import { useDiaDoEvento } from '../useDiaDoEvento.js'
+import { useInscritos } from '../useInscritos.js'
 import { arquivo, eventoJaPassou, formatarHora, linkInscricaoEvento, linkMapa } from '../utils.js'
 
 // "Sexta-feira, 11 de dezembro"
@@ -30,6 +34,9 @@ function FotoEmoldurada() {
 export default function NoiteMariana() {
   const ev = conteudo.proximoEvento
   const passou = eventoJaPassou(ev.data)
+  const dia = useDiaDoEvento(ev.data) // 'amanha' | 'hoje' | null
+  const totalBruto = useInscritos()
+  const inscritos = totalBruto != null && totalBruto >= (ev.mostrarInscritosAPartirDe ?? 0) ? totalBruto : null
   const mapaEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(`${ev.local}, ${ev.cidade}`)}&output=embed`
 
   return (
@@ -37,6 +44,7 @@ export default function NoiteMariana() {
       <section className="nm-topo">
         <div className="container nm-grade">
           <div>
+            <SelosDoDia dia={dia} />
             <h1 className="nm-titulo">
               {ev.nome.split(' ').map((palavra, i) => <span key={i} className="nm-palavra">{palavra} </span>)}
             </h1>
@@ -49,6 +57,8 @@ export default function NoiteMariana() {
               {ev.cidade}
             </p>
             <p className="nm-publico">{ev.publico}.</p>
+
+            <Inscritos total={inscritos} passou={passou} />
 
             {passou ? (
               <p className="contagem-frase">Essa noite já aconteceu. Obrigado a todos que vieram!</p>
@@ -109,8 +119,11 @@ export default function NoiteMariana() {
       {!passou && (
         <section className="faixa">
           <div className="container faixa-conteudo">
-            <p className="faixa-frase">Te esperamos lá!</p>
-            <p>A inscrição é rápida e ajuda a gente a preparar tudo com carinho.</p>
+            <p className="faixa-frase">{dia === 'hoje' ? 'É hoje! Te esperamos lá!' : dia === 'amanha' ? 'É amanhã! Te esperamos lá!' : 'Te esperamos lá!'}</p>
+            <p>
+              {inscritos != null && <>Junte-se às <strong>{inscritos} pessoas</strong> que já confirmaram. </>}
+              A inscrição é rápida e ajuda a gente a preparar tudo com carinho.
+            </p>
             <a href={linkInscricaoEvento()} target="_blank" rel="noreferrer" className="botao botao-grande">
               Fazer minha inscrição
             </a>

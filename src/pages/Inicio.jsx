@@ -5,11 +5,14 @@ import { BarraAzulejo } from '../components/Azulejo.jsx'
 import BotaoParticipar from '../components/BotaoParticipar.jsx'
 import { Apoiadores, Depoimentos, Titulo } from '../components/Blocos.jsx'
 import Carrossel from '../components/Carrossel.jsx'
+import SelosDoDia from '../components/SelosDoDia.jsx'
+import { useDiaDoEvento } from '../useDiaDoEvento.js'
 import { CoroaEstrelas, IconeCalendario, IconeInstagram, IconeLocal, IconePessoas, IconeRelogio } from '../components/Icones.jsx'
 import { eventoJaPassou, formatarData, formatarHora, linkInstagram, linkMapa } from '../utils.js'
 
 function Destaque() {
   const ev = conteudo.proximoEvento
+  const dia = useDiaDoEvento(ev.data) // 'amanha' | 'hoje' | null
 
   if (eventoJaPassou(ev.data)) {
     return (
@@ -33,6 +36,7 @@ function Destaque() {
     <section className="destaque">
       <CoroaEstrelas className="destaque-estrelas" />
       <div className="container destaque-conteudo">
+        <SelosDoDia dia={dia} grande data={ev.data} />
         <span className="sobretitulo">Nosso primeiro encontro</span>
         <h1 className="destaque-titulo">{ev.nome}</h1>
         <p className="destaque-chamada">{ev.chamada}</p>
